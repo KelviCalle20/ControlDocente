@@ -3,8 +3,12 @@ package com.mycompany.controldocentes;
 
 /*
  *integrantes:  Kelvin Calle
- *              Denilson Apaza
+ *              
  */
+
+/*
+   Para hacer mis commits primero necesito hacer elcambio en el codigo o archivo
+*/
 import com.fazecast.jSerialComm.SerialPort;
 import com.mycompany.controldocentes.conexionBD.ConexionBD;
 import java.awt.*;
