@@ -1,14 +1,9 @@
-
 package com.mycompany.controldocentes;
 
 /*
  *integrantes:  Kelvin Calle
  *              
  */
-
-/*
-   Para hacer mis commits primero necesito hacer elcambio en el codigo o archivo
-*/
 import com.fazecast.jSerialComm.SerialPort;
 import com.mycompany.controldocentes.conexionBD.ConexionBD;
 import java.awt.*;
@@ -74,141 +69,135 @@ import org.jfree.chart.labels.StandardPieSectionLabelGenerator;
 import org.jfree.chart.plot.PiePlot;
 import org.jfree.chart.ui.RectangleEdge;
 
-
-
 public class ControlDocentes {
 
     private static Connection conexion;
     private static JFrame ventana;
     private static JTable tablaAsistencia;
     private static DefaultTableModel modeloAsistencia;
-   
 
     public static void main(String[] args) {
         conectarBaseDatos();
         crearVentana();
     }
-    
+
     //conexion a la base de datos de mysql 
     private static void conectarBaseDatos() {
         conexion = ConexionBD.getConnection();
     }
+
     //ventana principal
     private static void crearVentana() {
         ventana = new JFrame("Control de Docentes");
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventana.setSize(1920, 1080); // Aumentamos el tamaño de la ventana      1050x600
-        ventana.setLocationRelativeTo(null);
+        ventana.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        ventana.setResizable(true);
         ventana.setLayout(null);
 
-        // Fondo para la ventana principal
-        ImageIcon originalIcon = new ImageIcon("src/imagenes/menu_docente2.gif");
-        Image imagenOriginal = originalIcon.getImage();
-        //Image imagenEscalada = imagenOriginal.getScaledInstance(1050, 600, Image.SCALE_SMOOTH);
-        
-        ImageIcon iconoEscalado = new ImageIcon(imagenOriginal);
-        JLabel fondo = new JLabel(iconoEscalado);
-        fondo.setBounds(0, 0, 1920, 1080);
+        // 🔹 Tamaño dinámico de pantalla
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int ancho = screenSize.width;
+        int alto = screenSize.height;
+
+        // === Fondo adaptativo ===
+        ImageIcon fondoIcon = new ImageIcon(ControlDocentes.class.getResource("/imagenes/menu_docente2.gif"));
+        JLabel fondo = new JLabel(fondoIcon);
+        fondo.setBounds(0, 0, ancho, alto);
         fondo.setLayout(null);
 
-        // Logo izquierdo escalado
+        // === Logos adaptativos ===
+        int logoAncho = (int) (ancho * 0.08);
+        int logoAlto = (int) (alto * 0.08);
+
         ImageIcon logoIzqOriginal = new ImageIcon("src/imagenes/usb_logo.png");
-        Image imgIzqEscalada = logoIzqOriginal.getImage().getScaledInstance(150, 75, Image.SCALE_SMOOTH);
-        ImageIcon logoIzqEscalado = new ImageIcon(imgIzqEscalada);
-        JLabel lblLogoIzquierdo = new JLabel(logoIzqEscalado);
-        lblLogoIzquierdo.setBounds(30, 20, 180, 90);//20, 10, 150, 75
+        Image imgIzqEscalada = logoIzqOriginal.getImage().getScaledInstance(logoAncho, logoAlto, Image.SCALE_SMOOTH);
+        JLabel lblLogoIzquierdo = new JLabel(new ImageIcon(imgIzqEscalada));
+        lblLogoIzquierdo.setBounds((int) (ancho * 0.02), (int) (alto * 0.02), logoAncho, logoAlto);
 
-        // Logo derecho escalado
         ImageIcon logoDerOriginal = new ImageIcon("src/imagenes/ACN_logo.png");
-        Image imgDerEscalada = logoDerOriginal.getImage().getScaledInstance(150, 75, Image.SCALE_SMOOTH);
-        ImageIcon logoDerEscalado = new ImageIcon(imgDerEscalada);
-        JLabel lblLogoDerecho = new JLabel(logoDerEscalado);
-        lblLogoDerecho.setBounds(1700, 20, 180, 90);//850, 10, 130, 75
+        Image imgDerEscalada = logoDerOriginal.getImage().getScaledInstance(logoAncho, logoAlto, Image.SCALE_SMOOTH);
+        JLabel lblLogoDerecho = new JLabel(new ImageIcon(imgDerEscalada));
+        lblLogoDerecho.setBounds((int) (ancho * 0.9), (int) (alto * 0.02), logoAncho, logoAlto);
 
-
-        // Título
-        /*JLabel titulo = new JLabel("CONTROL DE DOCENTES");
-        titulo.setFont(new Font("Arial", Font.BOLD, 28));
-        titulo.setForeground(Color.GREEN);
-        titulo.setBounds(340, 30, 400, 30);*/
+        // === Título centrado ===
         JLabel titulo = new JLabel("CONTROL DE DOCENTES", SwingConstants.CENTER);
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 48));
+        titulo.setFont(new Font("Segoe UI", Font.BOLD, (int) (alto * 0.045)));
         titulo.setForeground(new Color(0, 255, 180));
-        titulo.setBounds(610, 30, 700, 60);//300, 20, 400, 40
+        titulo.setBounds((int) (ancho * 0.25), (int) (alto * 0.02), (int) (ancho * 0.5), (int) (alto * 0.08));
         titulo.setBorder(BorderFactory.createLineBorder(new Color(0, 255, 150), 2));
         titulo.setOpaque(true);
         titulo.setBackground(new Color(20, 0, 30));
 
-        // Estilo común de botones
+        // === Estilo común para botones ===
         Color azulBoton = new Color(0, 102, 204);
-        Font fuenteBoton = new Font("Arial", Font.BOLD, 22);
+        Font fuenteBoton = new Font("Arial", Font.BOLD, (int) (alto * 0.025));
+        int btnAncho = (int) (ancho * 0.18);
+        int btnAlto = (int) (alto * 0.07);
+        int btnX = (int) (ancho * 0.05);
+        int btnY = (int) (alto * 0.18);
+        int espacio = (int) (alto * 0.09);
 
         JButton btnRegistrar = new JButton("Registrar");
-        btnRegistrar.setBounds(100, 200, 320, 60);//50, 120, 200, 40
+        btnRegistrar.setBounds(btnX, btnY, btnAncho, btnAlto);
         btnRegistrar.setBackground(azulBoton);
         btnRegistrar.setForeground(Color.WHITE);
         btnRegistrar.setFont(fuenteBoton);
         btnRegistrar.addActionListener(e -> insertarDatos());
 
         JButton btnVerReporte = new JButton("Ver Reporte");
-        btnVerReporte.setBounds(100, 290, 320, 60);//50, 180, 200, 40
+        btnVerReporte.setBounds(btnX, btnY + espacio, btnAncho, btnAlto);
         btnVerReporte.setBackground(azulBoton);
         btnVerReporte.setForeground(Color.WHITE);
         btnVerReporte.setFont(fuenteBoton);
         btnVerReporte.addActionListener(e -> mostrarReporte());
 
         JButton btnEditar = new JButton("Editar");
-        btnEditar.setBounds(100, 380, 320, 60);//50, 240, 200, 40
+        btnEditar.setBounds(btnX, btnY + 2 * espacio, btnAncho, btnAlto);
         btnEditar.setBackground(azulBoton);
         btnEditar.setForeground(Color.WHITE);
         btnEditar.setFont(fuenteBoton);
         btnEditar.addActionListener(e -> mostrarOpcionesEditar());
 
         JButton btnIniciarControl = new JButton("Iniciar Control");
-        btnIniciarControl.setBounds(100, 470, 320, 60);//50, 300, 200, 40
+        btnIniciarControl.setBounds(btnX, btnY + 3 * espacio, btnAncho, btnAlto);
         btnIniciarControl.setBackground(azulBoton);
         btnIniciarControl.setForeground(Color.WHITE);
         btnIniciarControl.setFont(fuenteBoton);
         btnIniciarControl.addActionListener(e -> iniciarControlRFID());
-        
+
         JButton btnLogin = new JButton("Perfil Docente");
-        btnLogin.setBounds(100, 560, 320, 60);//50, 360, 200, 40
+        btnLogin.setBounds(btnX, btnY + 4 * espacio, btnAncho, btnAlto);
         btnLogin.setBackground(azulBoton);
         btnLogin.setForeground(Color.WHITE);
         btnLogin.setFont(fuenteBoton);
         btnLogin.addActionListener(e -> mostrarVentanaLogin());
 
-
         JButton btnSalir = new JButton("Salir");
-        btnSalir.setBounds(100, 650, 320, 60);//50, 420, 200, 40
+        btnSalir.setBounds(btnX, btnY + 5 * espacio, btnAncho, btnAlto);
         btnSalir.setBackground(azulBoton);
         btnSalir.setForeground(Color.WHITE);
         btnSalir.setFont(fuenteBoton);
         btnSalir.addActionListener(e -> System.exit(0));
 
-        
-        // === Tabla de asistencia con estilo ===
+        // === Tabla adaptable ===
         modeloAsistencia = new DefaultTableModel(new String[]{"Nombre", "Fecha", "Hora"}, 0);
         tablaAsistencia = new JTable(modeloAsistencia);
-
         tablaAsistencia.setBackground(new Color(30, 0, 50));
         tablaAsistencia.setForeground(new Color(0, 255, 180));
-        tablaAsistencia.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        tablaAsistencia.setRowHeight(35);
-        tablaAsistencia.setGridColor(new Color(0, 255, 150));
-        tablaAsistencia.setSelectionBackground(new Color(50, 0, 70));
-        tablaAsistencia.setSelectionForeground(Color.WHITE);
+        tablaAsistencia.setFont(new Font("Segoe UI", Font.PLAIN, (int) (alto * 0.018)));
+        tablaAsistencia.setRowHeight((int) (alto * 0.04));
 
         JTableHeader header = tablaAsistencia.getTableHeader();
         header.setBackground(new Color(20, 20, 40));
         header.setForeground(new Color(0, 255, 200));
-        header.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        header.setFont(new Font("Segoe UI", Font.BOLD, (int) (alto * 0.02)));
 
         JScrollPane scroll = new JScrollPane(tablaAsistencia);
-        scroll.setBounds(500, 150, 1300, 700);//300, 120, 660, 350
+        scroll.setBounds((int) (ancho * 0.3), (int) (alto * 0.2), (int) (ancho * 0.65), (int) (alto * 0.7));
         scroll.getViewport().setBackground(new Color(20, 0, 30));
         scroll.setBorder(BorderFactory.createLineBorder(new Color(0, 255, 150), 2));
 
+        // === Añadir elementos ===
         fondo.add(lblLogoIzquierdo);
         fondo.add(lblLogoDerecho);
         fondo.add(titulo);
@@ -223,9 +212,7 @@ public class ControlDocentes {
         ventana.setContentPane(fondo);
         ventana.setVisible(true);
     }
-    
-    
-    
+
     //metodo para desplegar opcioes de editar en pantalla
     private static void mostrarOpcionesEditar() {
         String[] opciones = {"Mostrar Registros", "Actualizar registro", "Eliminar Tabla", "Eliminar Registro", "Eliminar Asistencia Total", "Eliminar Asistencia"};
@@ -244,7 +231,7 @@ public class ControlDocentes {
                     mostrarDatos();
                     break;
                 case "Actualizar registro":
-                    actualizarRegistro();  
+                    actualizarRegistro();
                     break;
                 case "Eliminar Tabla":
                     eliminarTabla();
@@ -258,12 +245,11 @@ public class ControlDocentes {
                 case "Eliminar Asistencia":
                     eliminarAsistencia();
                     break;
-                
-                
+
             }
         }
     }
-    
+
     private static void insertarDatos() {
         JDialog dialogo = new JDialog(ventana, "Registrarse", true);
         dialogo.setLayout(new BorderLayout());
@@ -321,8 +307,6 @@ public class ControlDocentes {
         JButton btnCargarImagen = new JButton("Cargar Foto");
         final String[] rutaImagen = {null};
 
-        
-        
         btnCargarImagen.addActionListener(e -> {
             JFileChooser fileChooser = new JFileChooser();
             int resultado = fileChooser.showOpenDialog(dialogo);
@@ -367,13 +351,12 @@ public class ControlDocentes {
         panelImagen.add(labelImagen, BorderLayout.CENTER);
         panelImagen.add(btnCargarImagen, BorderLayout.SOUTH);
 
-        
         final SerialPort[] puerto = new SerialPort[1];
         // Escaneo RFID
         new Thread(() -> {
-            
-            for(SerialPort sp : SerialPort.getCommPorts()){
-                if(sp.getSystemPortName().equals("COM4")){
+
+            for (SerialPort sp : SerialPort.getCommPorts()) {
+                if (sp.getSystemPortName().equals("COM3")) {
                     puerto[0] = sp;
                     break;
                 }
@@ -394,7 +377,7 @@ public class ControlDocentes {
                 puerto[0].closePort();
             }
         }).start();
-        
+
         dialogo.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -425,12 +408,12 @@ public class ControlDocentes {
                 EmailUtil.enviarCorreo("Nuevo Registro",
                         "Se ha registrado al docente: " + campos[1].getText() + " " + campos[2].getText());
                 JOptionPane.showMessageDialog(dialogo, "Registro exitoso.");
-                
+
                 if (puerto[0] != null && puerto[0].isOpen()) {
                     puerto[0].closePort();
                     System.out.println("Puerto cerrado al registra docente.");
-                } 
-                
+                }
+
                 dialogo.dispose();
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(dialogo, "Error: " + ex.getMessage());
@@ -480,10 +463,9 @@ public class ControlDocentes {
         dialogo.pack();
         dialogo.setLocationRelativeTo(ventana);
         dialogo.setVisible(true);
-   
-        
+
     }
-    
+
     private static String[] generarHorasPorTurno(String turno) {
         List<String> horas = new ArrayList<>();
         int inicio = 6, fin = 22;
@@ -513,7 +495,7 @@ public class ControlDocentes {
         }
         return horas.toArray(new String[0]);
     }
-    
+
     private static void mostrarReporte() {
         JDialog dialogo = new JDialog(ventana, "Reporte de Asistencia", true);
         dialogo.setLayout(new GridLayout(4, 2, 5, 5));
@@ -580,10 +562,9 @@ public class ControlDocentes {
         dialogo.add(new JLabel());
         dialogo.add(btnBuscar);
 
-        
         final SerialPort[] puerto = new SerialPort[1];
         final Thread[] hiloEscaneo = new Thread[1];
-        final boolean[]escaneando = {false};
+        final boolean[] escaneando = {false};
         Runnable escanearUID = () -> {
             if (escaneando[0]) {
                 return;  // Evita escaneos múltiples
@@ -592,14 +573,14 @@ public class ControlDocentes {
 
             hiloEscaneo[0] = new Thread(() -> {
                 for (SerialPort sp : SerialPort.getCommPorts()) {
-                    if (sp.getSystemPortName().equals("COM4")) {
+                    if (sp.getSystemPortName().equals("COM3")) {
                         puerto[0] = sp;
                         break;
                     }
                 }
 
                 if (puerto[0] == null) {
-                    System.out.println("Puerto COM4 no encontrado.");
+                    System.out.println("Puerto COM3 no encontrado.");
                     escaneando[0] = false;
                     return;
                 }
@@ -627,7 +608,7 @@ public class ControlDocentes {
                         escaneando[0] = false;
                     }
                 } else {
-                    System.out.println("No se pudo abrir el puerto COM4");
+                    System.out.println("No se pudo abrir el puerto COM3");
                     escaneando[0] = false;
                 }
             });
@@ -724,9 +705,9 @@ public class ControlDocentes {
                     JOptionPane.showMessageDialog(dialogo, "No se encontraron registros.");
                     return;
                 }
-                
-                EmailUtil.enviarCorreo("reporte generado", "El perdonal administrativo genero un reporte para el UID: " 
-                        +(codigo.isEmpty() ? "Todos" : codigo)+", Mes: "+(mes > 0 ? comboMes.getSelectedItem() : "Todos") 
+
+                EmailUtil.enviarCorreo("reporte generado", "El perdonal administrativo genero un reporte para el UID: "
+                        + (codigo.isEmpty() ? "Todos" : codigo) + ", Mes: " + (mes > 0 ? comboMes.getSelectedItem() : "Todos")
                         + ", Año: " + (anio.isEmpty() ? "Todos" : anio));
 
                 JDialog resultado = new JDialog(dialogo, "Resultados", true);
@@ -799,18 +780,17 @@ public class ControlDocentes {
                     DefaultCategoryDataset datasetBarra = new DefaultCategoryDataset();
                     DefaultPieDataset<String> datasetTorta = new DefaultPieDataset<>();
 
-                    
                     //FUNCION ACTUALIZADA BARRA-TORTA
                     String[] nombresMeses = new DateFormatSymbols().getMonths();
                     int mesActual = Calendar.getInstance().get(Calendar.MONTH);
-                    
-                    for(int i = 0; i<= mesActual; i++){
+
+                    for (int i = 0; i <= mesActual; i++) {
                         String mesNombre = nombresMeses[i];
                         int cantidad = conteoPorMes.getOrDefault(mesNombre, 0);
                         datasetBarra.addValue(cantidad, "Asistencias", mesNombre);
                         datasetTorta.setValue(mesNombre, cantidad);
                     }
-                    
+
                     //BARRA ACTUALIZADA
                     JFreeChart chartBarra = ChartFactory.createBarChart(
                             "Asistencias por Mes", "Mes", "Cantidad", datasetBarra,
@@ -819,19 +799,19 @@ public class ControlDocentes {
                     chartBarra.setBackgroundPaint(new Color(30, 0, 60));
                     chartBarra.getPlot().setBackgroundPaint(new Color(50, 0, 80));
                     chartBarra.getCategoryPlot().getRenderer().setSeriesPaint(0, new Color(0, 255, 180));
-   
-                    NumberAxis ejeY = (NumberAxis)chartBarra.getCategoryPlot().getRangeAxis();
+
+                    NumberAxis ejeY = (NumberAxis) chartBarra.getCategoryPlot().getRangeAxis();
                     ejeY.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
                     int maximo = conteoPorMes.values().stream().max(Integer::compare).orElse(1);
                     ejeY.setRange(0, Math.max(5, maximo + 1));
-                    
+
                     //TORTA ACTUALIZADA
                     JFreeChart chartTorta = ChartFactory.createPieChart(
                             "Distribución de Asistencias", datasetTorta, true, true, false
                     );
                     chartTorta.setBackgroundPaint(new Color(30, 0, 60));
-                    
-                    PiePlot plot = (PiePlot)chartTorta.getPlot();
+
+                    PiePlot plot = (PiePlot) chartTorta.getPlot();
                     plot.setBackgroundPaint(new Color(50, 0, 80));
                     plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} asistencia"));
                     plot.setLabelBackgroundPaint(new Color(20, 0, 30));
@@ -852,7 +832,7 @@ public class ControlDocentes {
                     ventanaGrafico.setLocationRelativeTo(resultado);
                     ventanaGrafico.setVisible(true);
                 });
-/*
+                /*
                 btnExportarPDF.addActionListener(ev -> {
                     JFileChooser fileChooser = new JFileChooser();
                     fileChooser.setSelectedFile(new File("reporte.pdf"));
@@ -1094,13 +1074,13 @@ public class ControlDocentes {
                                 }
                             }
                             //ajuste de columnas automaticamente
-                            for(int i = 0; 9< tabla.getColumnCount(); i++){
+                            for (int i = 0; 9 < tabla.getColumnCount(); i++) {
                                 sheet.autoSizeColumn(i);
                             }
-                            
+
                             FileOutputStream fileOut = new FileOutputStream(fileChooser.getSelectedFile());
                             workbook.write(fileOut);
-                            
+
                             fileOut.close();
                             JOptionPane.showMessageDialog(resultado, "Excel exportado correctamente.");
                         } catch (Exception ex) {
@@ -1157,19 +1137,20 @@ public class ControlDocentes {
         });
         dialogo.setVisible(true);
     }
-    
+
     // eliminar tabla de la base de datos 
     private static void eliminarTabla() {
         try {
             Statement stmt = conexion.createStatement();
             stmt.executeUpdate("DROP TABLE IF EXISTS asistencia");
-            EmailUtil.enviarCorreo("Tabla eliminada", 
-                                   "La tabla de Docentes se a eliminado de parte del personal administratico");
+            EmailUtil.enviarCorreo("Tabla eliminada",
+                    "La tabla de Docentes se a eliminado de parte del personal administratico");
             JOptionPane.showMessageDialog(ventana, "Tabla eliminada correctamente.");
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(ventana, "Error al eliminar la tabla: " + e.getMessage());
         }
     }
+
     //metodo para eliminar el registro una ves que haya concluido su servicio educatico 
     private static void eliminarRegistro() {
         String nombre = JOptionPane.showInputDialog("Nombre del docente a eliminar:");
@@ -1190,7 +1171,7 @@ public class ControlDocentes {
             }
         }
     }
-    
+
     private static void eliminarAsistenciaTotal() {
         try {
             Statement stmt = conexion.createStatement();
@@ -1200,7 +1181,7 @@ public class ControlDocentes {
             JOptionPane.showMessageDialog(ventana, "Error al eliminar la tabla: " + e.getMessage());
         }
     }
-    
+
     private static void eliminarAsistencia() {
         String nombre = JOptionPane.showInputDialog("Nombre del docente a eliminar:");
         if (nombre != null) {
@@ -1218,7 +1199,7 @@ public class ControlDocentes {
             }
         }
     }
-    
+
     private static void actualizarRegistro() {
         JDialog dialogo = new JDialog(ventana, "Actualizar Registro de Docente", true);
         dialogo.setLayout(new GridLayout(11, 2, 5, 5));
@@ -1303,7 +1284,7 @@ public class ControlDocentes {
             new Thread(() -> {
                 SerialPort puerto = null;
                 for (SerialPort sp : SerialPort.getCommPorts()) {
-                    if (sp.getSystemPortName().equals("COM4")) {
+                    if (sp.getSystemPortName().equals("COM3")) {
                         puerto = sp;
                         break;
                     }
@@ -1356,7 +1337,7 @@ public class ControlDocentes {
                 stmt.setString(9, campoTurno.getText());
                 stmt.setString(10, codigo);
                 stmt.executeUpdate();
-                EmailUtil.enviarCorreo("Registro actualizado", "Se ha Actualizado datos del docente: "+ campoNombre.getText());
+                EmailUtil.enviarCorreo("Registro actualizado", "Se ha Actualizado datos del docente: " + campoNombre.getText());
                 JOptionPane.showMessageDialog(dialogo, "Datos actualizados correctamente.");
                 dialogo.dispose();
             } catch (Exception ex) {
@@ -1396,9 +1377,7 @@ public class ControlDocentes {
             JOptionPane.showMessageDialog(ventana, "Error al cargar los datos: " + e.getMessage());
         }
     }
-    
-    
-    
+
     //metodo de mostradatos() actualizado en estilo y carga de fotos de docente
     private static void mostrarDatos() {
         JDialog dialogo = new JDialog(ventana, "Datos registrados", true);
@@ -1467,9 +1446,10 @@ public class ControlDocentes {
 
         dialogo.setVisible(true);
     }
-    
+
     private static volatile boolean lectorActivo = false;
     private static Thread hiloRFID = null;
+
     private static void iniciarControlRFID() {
         final SerialPort[] puerto = new SerialPort[1];
         if (lectorActivo) {
@@ -1482,7 +1462,7 @@ public class ControlDocentes {
         JDialog lectorDialog = new JDialog(ventana, "Escanear Tarjeta", true);
         lectorDialog.setSize(350, 180);
         lectorDialog.setLayout(new BorderLayout());
-        
+
         // Agrega esta parte después de setDefaultCloseOperation:
         lectorDialog.addWindowListener(new WindowAdapter() {
             @Override
@@ -1498,7 +1478,7 @@ public class ControlDocentes {
         lectorDialog.add(mensaje, BorderLayout.CENTER);
 
         EmailUtil.enviarCorreo("Control de asistencia iniciado", "el personal administrativo inicion el control de asistencia");
-        
+
         JButton btnFinalizar = new JButton("Finalizar");
         lectorDialog.add(btnFinalizar, BorderLayout.SOUTH);
 
@@ -1521,14 +1501,14 @@ public class ControlDocentes {
 
             try {
                 for (SerialPort sp : SerialPort.getCommPorts()) {
-                    if (sp.getSystemPortName().equals("COM4")) {
+                    if (sp.getSystemPortName().equals("COM3")) {
                         puerto[0] = sp;
                         break;
                     }
                 }
 
                 if (puerto[0] == null) {
-                    JOptionPane.showMessageDialog(ventana, "No se encontró el puerto COM4.");
+                    JOptionPane.showMessageDialog(ventana, "No se encontró el puerto COM3.");
                     lectorActivo = false;
                     return;
                 }
@@ -1537,7 +1517,7 @@ public class ControlDocentes {
                 puerto[0].setComPortTimeouts(SerialPort.TIMEOUT_SCANNER, 0, 0);
 
                 if (!puerto[0].openPort()) {
-                    JOptionPane.showMessageDialog(ventana, "No se pudo abrir el puerto COM4.");
+                    JOptionPane.showMessageDialog(ventana, "No se pudo abrir el puerto COM3.");
                     lectorActivo = false;
                     return;
                 }
@@ -1606,13 +1586,13 @@ public class ControlDocentes {
             e.printStackTrace();
         }
     }
+
     private static void registrarAsistencia(String uid, SerialPort puerto) {
         try {
             PreparedStatement stmt = conexion.prepareStatement("SELECT nombre FROM docentes WHERE cod_docente = ?");
             stmt.setString(1, uid);
             ResultSet rs = stmt.executeQuery();
-            
-            
+
             if (rs.next()) {
                 String nombre = rs.getString("nombre");
                 String fecha = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
@@ -1641,7 +1621,7 @@ public class ControlDocentes {
 
                 // Agregar a tabla en tiempo real
                 modeloAsistencia.addRow(new String[]{nombre, fecha, hora});
-                
+
                 // Abre la puerta
                 enviarComandoAlArduino(puerto, "OPEN");
 
@@ -1665,7 +1645,7 @@ public class ControlDocentes {
                 dialog.setLocationRelativeTo(ventana);
                 dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
                 enviarComandoAlArduino(puerto, "DENEGADO");
-                
+
                 // Timer para cerrarlo automáticamente a los 3 segundos
                 new Timer().schedule(new TimerTask() {
                     @Override
@@ -1680,7 +1660,7 @@ public class ControlDocentes {
             JOptionPane.showMessageDialog(ventana, "Error: " + e.getMessage());
         }
     }
-    
+
     private static void mostrarDatosDocente(String uid) {
         try {
             String query = "SELECT cod_docente, nombre, apellido_paterno, apellido_materno, materia, aula, hora_entrada FROM docentes WHERE cod_docente = ?";
@@ -1711,7 +1691,7 @@ public class ControlDocentes {
                 dialog.setSize(300, 120);
                 dialog.setLocationRelativeTo(ventana);
                 dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-                
+
                 // Timer para cerrarlo automáticamente a los 3 segundos
                 new Timer().schedule(new TimerTask() {
                     @Override
@@ -1727,11 +1707,12 @@ public class ControlDocentes {
             JOptionPane.showMessageDialog(ventana, "Error al consultar o registrar asistencia: " + e.getMessage());
         }
     }
-    
+
     //PERFIL DEL DECENTE
     private static SerialPort puertoLogin;
+
     private static void mostrarVentanaLogin() {
-        
+
         JDialog loginDialog = new JDialog(ventana, "PERFI DOCENTE", true);
         loginDialog.setSize(400, 300);
         loginDialog.setLayout(new BorderLayout());
@@ -1805,7 +1786,7 @@ public class ControlDocentes {
         new Thread(() -> {
             puertoLogin = null;
             for (SerialPort sp : SerialPort.getCommPorts()) {
-                if (sp.getSystemPortName().equals("COM4")) {
+                if (sp.getSystemPortName().equals("COM3")) {
                     puertoLogin = sp;
                     break;
                 }
@@ -1839,38 +1820,36 @@ public class ControlDocentes {
             mostrarPerfilDocente(txtRFID.getText());
         });
 
-        // === Cerrar COM4 al cerrar ventana ===
+        // === Cerrar COM3 al cerrar ventana ===
         loginDialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         loginDialog.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
                 for (SerialPort sp : SerialPort.getCommPorts()) {
-                    if (sp.getSystemPortName().equals("COM4") && sp.isOpen()) {
+                    if (sp.getSystemPortName().equals("COM3") && sp.isOpen()) {
                         sp.closePort();
-                        System.out.println("Puerto COM4 cerrado al cerrar Login.");
+                        System.out.println("Puerto COM3 cerrado al cerrar Login.");
                     }
                     if (puertoLogin != null && puertoLogin.isOpen()) {
                         puertoLogin.closePort();
-                        System.out.println("Puerto COM4 cerrado al cerrar Login.");
+                        System.out.println("Puerto COM3 cerrado al cerrar Login.");
                     }
                 }
             }
         });
-        
 
         loginDialog.add(lblLogo, BorderLayout.NORTH);
         loginDialog.add(panelCentro, BorderLayout.CENTER);
         loginDialog.add(panelInferior, BorderLayout.SOUTH);
         loginDialog.setVisible(true);
     }
-    
-    
+
     private static void mostrarNombreDocente(String uid, JTextField txtNombre, JButton btnIniciar) {
         try {
             PreparedStatement stmt = conexion.prepareStatement("SELECT nombre FROM docentes WHERE cod_docente = ?");
             stmt.setString(1, uid);
             ResultSet rs = stmt.executeQuery();
-            EmailUtil.enviarCorreo("perfil docente", "Docente ingreso a su perfil su codigo es: "+ uid);
+            EmailUtil.enviarCorreo("perfil docente", "Docente ingreso a su perfil su codigo es: " + uid);
             if (rs.next()) {
                 txtNombre.setText(rs.getString("nombre"));
                 btnIniciar.setEnabled(true);
@@ -1883,7 +1862,7 @@ public class ControlDocentes {
             txtNombre.setText("Error");
         }
     }
-    
+
     private static void mostrarPerfilDocente(String codigo) {
         try {
             PreparedStatement stmt = conexion.prepareStatement("SELECT * FROM docentes WHERE cod_docente = ?");
@@ -1915,7 +1894,6 @@ public class ControlDocentes {
                     }
 
                 }
-                
 
                 // === Ventana principal ===
                 JDialog perfil = new JDialog(ventana, "Perfil del Docente", true);

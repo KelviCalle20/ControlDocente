@@ -9,7 +9,7 @@ public class ConexionBD {
     public static Connection getConnection() {
         if (conexion == null) {
             try {
-                conexion = DriverManager.getConnection("jdbc:mysql://localhost:3306/kelvin", "user", "");
+                conexion = DriverManager.getConnection("jdbc:mysql://localhost:3306/control_docente", "root", "");
                 System.out.println("Conexión exitosa.");
             } catch (SQLException e) {
                 System.out.println("Error de conexión: " + e.getMessage());
